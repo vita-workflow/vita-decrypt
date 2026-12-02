@@ -87,6 +87,15 @@ The compiler or `go` tool decides these, so they aren't style choices:
 - **File names** are lowercase. Underscores are only for the suffixes the toolchain reads (`_test`, `_windows`,
   `_darwin`, `_linux`, `_amd64`). A file is named after what it contains (`fingerprint.go`), never `utils.go`,
   `helpers.go`, `common.go`, or `misc.go`.
+- **Every path is portable.** Each tracked file and folder name must clone and check out unchanged on Windows, macOS,
+  and Linux:
+  - use only letters, digits, `-`, `_`, and `.`; never `< > : " / \ | ? *`, control characters, or a trailing space
+    or dot
+  - never use a Windows reserved name, alone or before the first dot: `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`,
+    `LPT1`–`LPT9`
+  - never add two paths that differ only by letter case
+  - write timestamps in names with hyphens (`2026-05-25T20-14-31Z`), never colons
+  - keep repository-relative paths under 200 characters
 - **Error variables** start with `Err` (`ErrWrongKey`), and error types end with `Error` (`existsError`).
 
 ### 1.6 Test names
