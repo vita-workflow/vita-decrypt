@@ -3,12 +3,12 @@ module github.com/vita-workflow/vita-decrypt
 go 1.26.0
 
 require (
-	filippo.io/age v1.3.2
+	filippo.io/age v1.4.0
 	gioui.org v0.10.3
 	github.com/go-text/typesetting v0.3.5
 	github.com/godbus/dbus/v5 v5.2.4
 	golang.org/x/image v0.48.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
